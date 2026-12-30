@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hajj Umrah Guide - Desktop | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .islamic-geo-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='0.8' stroke-opacity='0.18'%3E%3Cpath d='M30 2L37 23L58 30L37 37L30 58L23 37L2 30L23 23Z'/%3E%3Crect x='14' y='14' width='32' height='32' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-[72px] py-sm flex flex-wrap items-center justify-between gap-md">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-xs">
+          <a href="../home-desktop/HomeDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../prayer-times-desktop/PrayerTimesDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Prayer</a>
+          <a href="../quran-index-desktop/QuranIndexDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Quran</a>
+          <a href="../masail-desktop/MasailDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Masail</a>
+          <a href="../hajj-umrah-guide-desktop/HajjUmrahGuideDesktop.html" class="px-md py-sm rounded-md bg-primary-container text-primary font-label text-label-lg" data-design-text-token="label-lg">Tools</a>
+          <a href="../ai-assistant-desktop/AIAssistantDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">AI Assistant</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="lang-toggle" type="button" class="px-md py-sm rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EN / اردو</span>
+          </button>
+          <button id="open-settings" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md border border-outline bg-surface text-on-surface font-label text-label-lg hover:border-gold-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-lg">
+      <!-- Hero Banner -->
+      <section class="relative overflow-hidden rounded-lg bg-sanctuary-dark text-on-sanctuary-dark p-xl shadow-sm islamic-geo-pattern flex flex-wrap items-center justify-between gap-lg">
+        <div>
+          <p class="font-label text-label-lg text-gold-accent mb-xs" data-design-text-token="label-lg">Pilgrimage Step-by-Step Companion</p>
+          <h1 class="font-headline text-headline-lg text-on-sanctuary-dark mb-xs" data-design-text-token="headline-lg" data-i18n="page_title">Hajj &amp; Umrah Guide</h1>
+          <p class="font-body text-body-lg text-on-sanctuary-dark/80" data-design-text-token="body-lg">Clear ritual order, Talbiyah placeholder, and personal packing checklist.</p>
+        </div>
+        <div role="tablist" aria-label="Pilgrimage Type" class="flex items-center gap-xs p-xs rounded-lg bg-sanctuary-dark/70 border border-gold-accent/30">
+          <button id="tab-umrah" role="tab" aria-selected="true" type="button" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">Umrah Guide</button>
+          <button id="tab-hajj" role="tab" aria-selected="false" type="button" class="px-lg py-sm rounded-md text-on-sanctuary-dark/80 font-label text-label-lg hover:text-gold-accent transition-colors duration-state-change">Hajj Guide</button>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-12 gap-lg items-start">
+        <!-- Left: Steps -->
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-md">
+          <div id="panel-umrah" class="flex flex-col gap-md">
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-primary text-on-primary font-title text-title-lg flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Ihram &amp; Miqat Intention</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Perform ghusl, wear Ihram garments, and make Niyyah for Umrah before crossing the Miqat boundary. Begin reciting the Talbiyah.</p>
+              </div>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-primary text-on-primary font-title text-title-lg flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Tawaf al-Umrah (7 Circuits)</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Circle the Kaaba seven times counter-clockwise starting at the Black Stone line, followed by two rak&#39;ahs behind Maqam Ibrahim.</p>
+              </div>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-primary text-on-primary font-title text-title-lg flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Sa&#39;i Between Safa &amp; Marwah</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Walk seven laps between Safa and Marwah, starting at Safa and ending at Marwah.</p>
+              </div>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-primary text-on-primary font-title text-title-lg flex items-center justify-center shrink-0">4</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Halq or Taqsir</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Shave or trim hair evenly to exit the state of Ihram and complete Umrah.</p>
+              </div>
+            </article>
+          </div>
+
+          <div id="panel-hajj" hidden class="flex flex-col gap-md">
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-gold-accent text-on-gold-accent font-title text-title-lg flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">8th Dhul Hijjah • Yawm al-Tarwiyah (Mina)</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Enter Ihram for Hajj and stay in Mina for Dhuhr, Asr, Maghrib, Isha, and Fajr.</p>
+              </div>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-gold-accent text-on-gold-accent font-title text-title-lg flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">9th Dhul Hijjah • Wuquf at Arafat &amp; Muzdalifah</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Stand in supplication at Arafat until sunset, then proceed to Muzdalifah to combine Maghrib &amp; Isha and gather pebbles.</p>
+              </div>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-gold-accent text-on-gold-accent font-title text-title-lg flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">10th Dhul Hijjah • Rami, Hady &amp; Tawaf al-Ifadah</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Stone Jamrat al-Aqabah, offer sacrifice, shave/trim hair, and perform Tawaf al-Ifadah &amp; Sa&#39;i.</p>
+              </div>
+            </article>
+            <article class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start gap-lg">
+              <span class="w-[44px] h-[44px] rounded-full bg-gold-accent text-on-gold-accent font-title text-title-lg flex items-center justify-center shrink-0">4</span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">11th–13th Dhul Hijjah • Days of Tashreeq</h2>
+                <p class="font-body text-body-md text-muted mt-xs">Stone all three Jamarat daily after Dhuhr in Mina, and complete Farewell Tawaf (Tawaf al-Wada) before departure.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right: Talbiyah Placeholder & Checklist -->
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+          <article class="bg-primary-container/60 text-on-primary-container rounded-lg border border-outline p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Talbiyah &amp; Dua (Sample Placeholder)</span>
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">menu_book</span>
+            </div>
+            <p class="font-arabic text-arabic-md text-on-surface text-right" dir="rtl" data-design-text-token="arabic-md">[نموذج تلبية ودعاء — للعرض فقط]</p>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Sample Talbiyah / Dua Placeholder — Verify exact Arabic text and sunnah duas with an authentic pilgrimage guide.]</p>
+          </article>
+
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Preparation Checklist</h2>
+              <span id="check-count" class="font-label text-label-sm text-primary">2 of 4 ready</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+              <div id="check-bar" class="h-2 bg-primary rounded-full transition-all" style="width: 50%;"></div>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label class="flex items-center gap-sm p-sm rounded-md border border-outline">
+                <input type="checkbox" checked class="prep-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">Unstitched Ihram garments &amp; belt</span>
+              </label>
+              <label class="flex items-center gap-sm p-sm rounded-md border border-outline">
+                <input type="checkbox" checked class="prep-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">Unscented soap &amp; travel toiletries</span>
+              </label>
+              <label class="flex items-center gap-sm p-sm rounded-md border border-outline">
+                <input type="checkbox" class="prep-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">Comfortable walking sandals</span>
+              </label>
+              <label class="flex items-center gap-sm p-sm rounded-md border border-outline">
+                <input type="checkbox" class="prep-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">Pocket Dua book &amp; shoe bag</span>
+              </label>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-full max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="settings-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt Settings</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Preferences are stored locally on your device.</p>
+      </div>
+      <button id="close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md text-muted hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+        <input type="text" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiqh / Madhhab</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>Hanafi</option>
+          <option>Shafi&#39;i</option>
+          <option>Maliki</option>
+          <option>Hanbali</option>
+          <option>Jafari</option>
+          <option>Ahl-e-Hadith</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calculation Method</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>University of Islamic Sciences, Karachi</option>
+          <option>Muslim World League (MWL)</option>
+          <option>ISNA (North America)</option>
+          <option>Umm Al-Qura, Makkah</option>
+          <option>Egyptian General Authority</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-between py-xs">
+        <div>
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prayer Notifications</p>
+          <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Adhan reminders for daily prayers</p>
+        </div>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+        <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      var settingsDialog = document.getElementById('settings-dialog');
+      document.getElementById('open-settings').addEventListener('click', function () { settingsDialog.showModal(); });
+      document.getElementById('close-settings').addEventListener('click', function () { settingsDialog.close(); });
+
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+        var titleEl = document.querySelector('[data-i18n="page_title"]');
+        if (titleEl) titleEl.textContent = isUrdu ? 'حج و عمرہ گائیڈ' : 'Hajj & Umrah Guide';
+      });
+
+      var tabUmrah = document.getElementById('tab-umrah');
+      var tabHajj = document.getElementById('tab-hajj');
+      var panelUmrah = document.getElementById('panel-umrah');
+      var panelHajj = document.getElementById('panel-hajj');
+
+      tabUmrah.addEventListener('click', function () {
+        tabUmrah.className = 'px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        tabHajj.className = 'px-lg py-sm rounded-md text-on-sanctuary-dark/80 font-label text-label-lg hover:text-gold-accent transition-colors duration-state-change';
+        panelUmrah.hidden = false;
+        panelHajj.hidden = true;
+      });
+      tabHajj.addEventListener('click', function () {
+        tabHajj.className = 'px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        tabUmrah.className = 'px-lg py-sm rounded-md text-on-sanctuary-dark/80 font-label text-label-lg hover:text-gold-accent transition-colors duration-state-change';
+        panelHajj.hidden = false;
+        panelUmrah.hidden = true;
+      });
+
+      var checks = document.querySelectorAll('.prep-check');
+      function updateChecklist() {
+        var total = checks.length;
+        var done = 0;
+        checks.forEach(function (c) { if (c.checked) done++; });
+        document.getElementById('check-count').textContent = done + ' of ' + total + ' ready';
+        document.getElementById('check-bar').style.width = Math.round((done / total) * 100) + '%';
+      }
+      checks.forEach(function (c) { c.addEventListener('change', updateChecklist); });
+    })();
+  </script>
+
+
+</body></html>

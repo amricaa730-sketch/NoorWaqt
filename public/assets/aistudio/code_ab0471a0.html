@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Mobile | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Admin Mobile Header -->
+    <header class="sticky top-0 z-30 bg-sanctuary-dark text-on-sanctuary-dark px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <div>
+          <span class="font-headline text-title-md text-on-sanctuary-dark block">NoorWaqt Admin</span>
+          <span class="font-label text-label-sm text-gold-accent">Reviewer Portal</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-xs">
+        <a href="../admin-content-review-mobile/AdminContentReviewMobile.html" class="px-sm py-xs rounded-md bg-primary text-on-primary font-label text-label-sm">Review</a>
+        <a href="../admin-login-mobile/AdminLoginMobile.html" aria-label="Sign out" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md border border-gold-accent/40 text-gold-accent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md flex flex-col gap-md">
+      <!-- Title -->
+      <section class="flex items-center justify-between gap-sm">
+        <div>
+          <p class="font-label text-label-sm text-gold-text">Editorial Overview</p>
+          <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Admin Dashboard</h1>
+        </div>
+        <a href="../home-mobile/HomeMobile.html" class="font-label text-label-sm text-primary underline">Public Site</a>
+      </section>
+
+      <!-- Content Counts -->
+      <section class="grid grid-cols-2 gap-sm">
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-muted">Published Duas</p>
+          <p class="font-display text-display-lg-mobile text-primary tabular-nums mt-xs">142</p>
+          <p class="font-label text-label-sm text-muted mt-xs">6 drafts pending</p>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-muted">Verified Masail</p>
+          <p class="font-display text-display-lg-mobile text-primary tabular-nums mt-xs">318</p>
+          <p class="font-label text-label-sm text-gold-text mt-xs">4 awaiting Mufti</p>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-muted">Hadith Entries</p>
+          <p class="font-display text-display-lg-mobile text-on-surface tabular-nums mt-xs">1,240</p>
+          <p class="font-label text-label-sm text-muted mt-xs">All sourced</p>
+        </article>
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-muted">AI Flagged</p>
+          <p class="font-display text-display-lg-mobile text-error tabular-nums mt-xs">5</p>
+          <p class="font-label text-label-sm text-error mt-xs">Needs review</p>
+        </article>
+      </section>
+
+      <!-- Pending Reviews -->
+      <section class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface">Pending Content Reviews</h2>
+          <a href="../admin-content-review-mobile/AdminContentReviewMobile.html" class="font-label text-label-sm text-primary underline">Open Queue</a>
+        </div>
+        <div class="divide-y divide-outline">
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div>
+              <p class="font-body text-body-md font-semibold text-on-surface">Masail: Zakat on Mutual Funds</p>
+              <p class="font-label text-label-sm text-muted">Hanafi • Submitted 2h ago</p>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-gold-container text-gold-text font-label text-label-sm shrink-0">Draft</span>
+          </div>
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div>
+              <p class="font-body text-body-md font-semibold text-on-surface">Dua: Before Entering Masjid</p>
+              <p class="font-label text-label-sm text-muted">Arabic + Urdu • Submitted 5h ago</p>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm shrink-0">Approved</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Questions Flagged -->
+      <section class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface">AI Questions Flagged</h2>
+          <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">5 Open</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <article class="p-sm rounded-md border border-outline bg-background flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-error">Complex Inheritance Query</span>
+              <span class="font-label text-label-sm text-muted">18m ago</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">&#34;Can maternal siblings inherit when grandfather is alive?&#34;</p>
+            <a href="../admin-content-review-mobile/AdminContentReviewMobile.html" class="font-label text-label-sm text-primary underline">Assign to Scholar</a>
+          </article>
+          <article class="p-sm rounded-md border border-outline bg-background flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-gold-text">Unverified Citation Flag</span>
+              <span class="font-label text-label-sm text-muted">1h ago</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">&#34;Source check requested on fasting travel threshold.&#34;</p>
+            <a href="../admin-content-review-mobile/AdminContentReviewMobile.html" class="font-label text-label-sm text-primary underline">Verify Reference</a>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

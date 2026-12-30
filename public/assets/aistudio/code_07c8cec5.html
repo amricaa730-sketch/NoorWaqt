@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tracker - Mobile | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-[76px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md py-sm flex items-center justify-between gap-sm">
+      <a href="../home-mobile/HomeMobile.html" class="flex items-center gap-sm">
+        <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-xs">
+        <button id="lang-toggle" type="button" class="px-sm py-xs rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm hover:border-gold-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">EN / اردو</span>
+        </button>
+        <button id="open-settings" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md border border-outline bg-surface text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md flex flex-col gap-md">
+      <!-- Title -->
+      <section>
+        <p class="font-label text-label-sm text-gold-text" data-design-text-token="label-sm">Personal Worship Log</p>
+        <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md" data-i18n="page_title">My Tracker</h1>
+      </section>
+
+      <!-- Local-only Privacy Notice -->
+      <aside class="rounded-lg border border-outline bg-primary-container/60 text-on-primary-container p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-primary text-[20px] shrink-0" aria-hidden="true">lock</span>
+        <p class="font-body text-body-md"><strong class="font-semibold">Private on this device:</strong> Your prayer, fasting, qaza, and Quran logs stay locally in your browser. No account or cloud sync.</p>
+      </aside>
+
+      <!-- Today's Namaz Check-in -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Today&#39;s Prayers (Namaz)</h2>
+          <span id="namaz-count" class="font-label text-label-sm text-primary">3 / 5 prayed</span>
+        </div>
+        <div class="grid grid-cols-5 gap-xs">
+          <label class="flex flex-col items-center gap-xs p-sm rounded-md border border-outline cursor-pointer">
+            <input type="checkbox" checked class="namaz-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-sm text-on-surface">Fajr</span>
+          </label>
+          <label class="flex flex-col items-center gap-xs p-sm rounded-md border border-outline cursor-pointer">
+            <input type="checkbox" checked class="namaz-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-sm text-on-surface">Dhuhr</span>
+          </label>
+          <label class="flex flex-col items-center gap-xs p-sm rounded-md border border-outline cursor-pointer">
+            <input type="checkbox" checked class="namaz-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-sm text-on-surface">Asr</span>
+          </label>
+          <label class="flex flex-col items-center gap-xs p-sm rounded-md border border-outline cursor-pointer">
+            <input type="checkbox" class="namaz-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-sm text-on-surface">Maghrib</span>
+          </label>
+          <label class="flex flex-col items-center gap-xs p-sm rounded-md border border-outline cursor-pointer">
+            <input type="checkbox" class="namaz-check h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-sm text-on-surface">Isha</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Roza & Qaza Row -->
+      <section class="grid grid-cols-2 gap-sm">
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Roza (Fasts)</h2>
+            <span class="material-symbols-outlined text-gold-accent text-[20px]" aria-hidden="true">wb_twilight</span>
+          </div>
+          <p id="roza-count" class="font-display text-display-lg-mobile text-primary tabular-nums">12</p>
+          <p class="font-label text-label-sm text-muted">Sunnah &amp; Qaza fasts logged</p>
+          <button id="add-roza" type="button" class="w-full py-xs rounded-md border border-gold-accent text-gold-text font-label text-label-sm hover:bg-gold-container/40">+ Log Today&#39;s Fast</button>
+        </article>
+
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Qaza Counter</h2>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">history</span>
+          </div>
+          <p id="qaza-count" class="font-display text-display-lg-mobile text-on-surface tabular-nums">48</p>
+          <p class="font-label text-label-sm text-muted">Remaining missed prayers</p>
+          <div class="grid grid-cols-2 gap-xs">
+            <button id="qaza-minus" type="button" aria-label="Decrease qaza count" class="py-xs rounded-md bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:border-gold-accent">-1 Done</button>
+            <button id="qaza-plus" type="button" aria-label="Increase qaza count" class="py-xs rounded-md border border-outline text-on-surface font-label text-label-sm">+1 Add</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Quran Progress -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quran Reading Progress</h2>
+            <p class="font-body text-body-md text-muted">Juz 14 • Surah Al-Hijr</p>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm tabular-nums">46%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+          <div class="h-2 bg-primary rounded-full" style="width: 46%;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-sm pt-xs">
+          <span class="font-label text-label-sm text-muted tabular-nums">280 / 604 pages</span>
+          <a href="../surah-reader-mobile/SurahReaderMobile.html" class="px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover">Continue Reading</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-sm py-xs grid grid-cols-5 gap-xs">
+      <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../prayer-times-mobile/PrayerTimesMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Prayer</span>
+      </a>
+      <a href="../quran-index-mobile/QuranIndexMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_stories</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+      </a>
+      <a href="../ai-assistant-mobile/AIAssistantMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+      </a>
+      <button id="open-more" type="button" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary bg-primary-container/60">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">apps</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="settings-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Preferences</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Saved locally on this device. No account required.</p>
+      </div>
+      <button id="close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md text-muted hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+        <input type="text" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiqh / Madhhab</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>Hanafi</option>
+          <option>Shafi&#39;i</option>
+          <option>Maliki</option>
+          <option>Hanbali</option>
+          <option>Jafari</option>
+          <option>Ahl-e-Hadith</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calculation Method</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>University of Islamic Sciences, Karachi</option>
+          <option>Muslim World League (MWL)</option>
+          <option>ISNA (North America)</option>
+          <option>Umm Al-Qura, Makkah</option>
+          <option>Egyptian General Authority</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-between py-xs">
+        <div>
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prayer Notifications</p>
+          <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Gentle Adhan alerts before each prayer</p>
+        </div>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+        <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- More Tools Sheet -->
+  <dialog id="more-dialog" aria-labelledby="more-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-center justify-between p-lg border-b border-outline">
+      <h2 id="more-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">More NoorWaqt Tools</h2>
+      <button id="close-more" type="button" aria-label="Close menu" class="w-[40px] h-[40px] rounded-md text-muted flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg grid grid-cols-2 gap-sm">
+      <a href="../ramadan-mobile/RamadanMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Ramadan</a>
+      <a href="../qibla-mobile/QiblaMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Qibla Compass</a>
+      <a href="../islamic-calendar-mobile/IslamicCalendarMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Islamic Calendar</a>
+      <a href="../hadith-search-mobile/HadithSearchMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hadith Search</a>
+      <a href="../duas-mobile/DuasMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Daily Duas</a>
+      <a href="../masail-mobile/MasailMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Masail</a>
+      <a href="../zakat-calculator-mobile/ZakatCalculatorMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Zakat Calculator</a>
+      <a href="../inheritance-calculator-mobile/InheritanceCalculatorMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Inheritance</a>
+      <a href="../hajj-umrah-guide-mobile/HajjUmrahGuideMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hajj &amp; Umrah</a>
+      <a href="../my-tracker-mobile/MyTrackerMobile.html" class="p-md rounded-md border border-primary bg-primary-container/50 text-body-md font-semibold text-primary">My Tracker</a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var settingsDialog = document.getElementById('settings-dialog');
+      var moreDialog = document.getElementById('more-dialog');
+      document.getElementById('open-settings').addEventListener('click', function () { settingsDialog.showModal(); });
+      document.getElementById('close-settings').addEventListener('click', function () { settingsDialog.close(); });
+      document.getElementById('open-more').addEventListener('click', function () { moreDialog.showModal(); });
+      document.getElementById('close-more').addEventListener('click', function () { moreDialog.close(); });
+
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+        var titleEl = document.querySelector('[data-i18n="page_title"]');
+        if (titleEl) titleEl.textContent = isUrdu ? 'میرا ٹریکر' : 'My Tracker';
+      });
+
+      var checks = document.querySelectorAll('.namaz-check');
+      checks.forEach(function (c) {
+        c.addEventListener('change', function () {
+          var done = 0;
+          checks.forEach(function (x) { if (x.checked) done++; });
+          document.getElementById('namaz-count').textContent = done + ' / 5 prayed';
+        });
+      });
+
+      var roza = 12;
+      document.getElementById('add-roza').addEventListener('click', function () {
+        roza++;
+        document.getElementById('roza-count').textContent = roza;
+      });
+
+      var qaza = 48;
+      document.getElementById('qaza-minus').addEventListener('click', function () {
+        if (qaza > 0) qaza--;
+        document.getElementById('qaza-count').textContent = qaza;
+      });
+      document.getElementById('qaza-plus').addEventListener('click', function () {
+        qaza++;
+        document.getElementById('qaza-count').textContent = qaza;
+      });
+    })();
+  </script>
+
+
+</body></html>

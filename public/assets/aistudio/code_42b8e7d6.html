@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Times - Desktop | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-[72px] py-sm flex flex-wrap items-center justify-between gap-md">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-xs">
+          <a href="../home-desktop/HomeDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">Home</a>
+          <a href="../prayer-times-desktop/PrayerTimesDesktop.html" class="px-md py-sm rounded-md bg-primary-container text-primary font-label text-label-lg" data-design-text-token="label-lg">Prayer</a>
+          <a href="#quran" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">Quran</a>
+          <a href="#masail" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">Masail</a>
+          <a href="../ramadan-desktop/RamadanDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">Tools</a>
+          <a href="#ai" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">AI Assistant</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="lang-toggle" type="button" class="px-md py-sm rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">EN / اردو</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md border border-outline bg-surface text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-xl flex flex-col gap-lg">
+      <div class="flex items-end justify-between gap-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Prayer Times</h1>
+          <p class="font-body text-body-lg text-muted" data-design-text-token="body-lg">Karachi, Pakistan • Hanafi • 18 Sha&#39;ban 1448 AH (29 Dec 2026)</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button id="toggle-denied" type="button" class="px-md py-sm rounded-md border border-gold-accent text-gold-text font-label text-label-lg hover:bg-gold-container">
+            <span data-design-text-token="label-lg">Toggle Location-Denied State</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Location Denied Alert -->
+      <div id="location-denied-banner" role="alert" class="rounded-lg bg-error-container text-on-error-container border border-error/30 p-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-error text-[22px]" aria-hidden="true">location_off</span>
+          <div>
+            <p class="font-label text-label-lg text-on-error-container" data-design-text-token="label-lg">Location access denied — showing Karachi timings</p>
+            <p class="font-body text-body-md text-on-error-container" data-design-text-token="body-md">Allow location permission in your browser or search your city manually.</p>
+          </div>
+        </div>
+        <button type="button" class="px-md py-sm rounded-md bg-error text-on-error font-label text-label-sm">Retry Location</button>
+      </div>
+
+      <!-- Search & Today's Five Prayers -->
+      <div class="grid grid-cols-12 gap-lg items-start">
+        <div class="col-span-4 flex flex-col gap-md">
+          <div class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City Search</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-md text-muted text-[20px] pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface pl-[44px] pr-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+            </label>
+            <div class="flex flex-wrap gap-xs">
+              <button type="button" class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm">Karachi</button>
+              <button type="button" class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">London</button>
+              <button type="button" class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Riyadh</button>
+              <button type="button" class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Kuala Lumpur</button>
+            </div>
+          </div>
+
+          <!-- Today's 5 Prayers with Reminder Toggles -->
+          <section class="bg-surface rounded-lg border border-outline shadow-sm divide-y divide-outline">
+            <header class="p-md bg-surface-container/60">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Today&#39;s Five Prayers &amp; Reminders</h2>
+            </header>
+            <div class="p-md flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Fajr</p>
+                <p class="font-label text-label-sm text-muted">Sunrise 06:58 AM</p>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="font-title text-title-md tabular-nums">05:36 AM</span>
+                <input type="checkbox" checked aria-label="Fajr reminder" class="h-5 w-5 rounded border-outline-strong text-primary">
+              </div>
+            </div>
+            <div class="p-md flex items-center justify-between">
+              <p class="font-title text-title-md text-on-surface">Dhuhr</p>
+              <div class="flex items-center gap-md">
+                <span class="font-title text-title-md tabular-nums">12:26 PM</span>
+                <input type="checkbox" checked aria-label="Dhuhr reminder" class="h-5 w-5 rounded border-outline-strong text-primary">
+              </div>
+            </div>
+            <div class="p-md bg-primary-container/60 flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-md text-primary">Asr</p>
+                <p class="font-label text-label-sm text-primary">Next • in 01:42:18</p>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="font-title text-title-md text-primary tabular-nums">03:52 PM</span>
+                <input type="checkbox" checked aria-label="Asr reminder" class="h-5 w-5 rounded border-outline-strong text-primary">
+              </div>
+            </div>
+            <div class="p-md flex items-center justify-between">
+              <p class="font-title text-title-md text-on-surface">Maghrib</p>
+              <div class="flex items-center gap-md">
+                <span class="font-title text-title-md tabular-nums">05:54 PM</span>
+                <input type="checkbox" checked aria-label="Maghrib reminder" class="h-5 w-5 rounded border-outline-strong text-primary">
+              </div>
+            </div>
+            <div class="p-md flex items-center justify-between">
+              <p class="font-title text-title-md text-on-surface">Isha</p>
+              <div class="flex items-center gap-md">
+                <span class="font-title text-title-md tabular-nums">07:12 PM</span>
+                <input type="checkbox" aria-label="Isha reminder" class="h-5 w-5 rounded border-outline-strong text-primary">
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Monthly Timetable -->
+        <div class="col-span-8 flex flex-col gap-md">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface rounded-lg border border-outline shadow-sm">
+            <div class="p-lg border-b border-outline flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Monthly Prayer Timetable — December 2026</h2>
+              <button type="button" class="px-md py-sm rounded-md border border-gold-accent text-gold-text font-label text-label-sm">Download CSV</button>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-primary-container text-on-primary-container border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Date</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Hijri</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Fajr</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Sunrise</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Dhuhr</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Asr</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Maghrib</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm">Isha</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="bg-primary-container/30">
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">29 Dec</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">18 Sha&#39;ban</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">05:36</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">06:58</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">12:26</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">15:52</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">17:54</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">19:12</td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">30 Dec</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">19 Sha&#39;ban</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">05:37</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">06:58</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">12:27</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">15:53</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">17:55</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">19:13</td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">31 Dec</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">20 Sha&#39;ban</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">05:37</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">06:59</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">12:27</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">15:53</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">17:56</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">19:14</td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">01 Jan</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">21 Sha&#39;ban</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">05:38</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">06:59</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">12:28</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">15:54</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">17:56</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">19:14</td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">02 Jan</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">22 Sha&#39;ban</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">05:38</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">06:59</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">12:28</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">15:55</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">17:57</td>
+                  <td class="px-md py-sm font-body text-body-md tabular-nums">19:15</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('location-denied-banner');
+      document.getElementById('toggle-denied').addEventListener('click', function () {
+        banner.hidden = !banner.hidden;
+      });
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+      });
+    })();
+  </script>
+
+
+</body></html>

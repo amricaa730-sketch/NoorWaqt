@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramadan - Desktop | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .islamic-geo-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='0.8' stroke-opacity='0.18'%3E%3Cpath d='M30 2L37 23L58 30L37 37L30 58L23 37L2 30L23 23Z'/%3E%3Crect x='14' y='14' width='32' height='32' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-[72px] py-sm flex flex-wrap items-center justify-between gap-md">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">NoorWaqt</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-xs">
+          <a href="../home-desktop/HomeDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Home</a>
+          <a href="../prayer-times-desktop/PrayerTimesDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Prayer</a>
+          <a href="#quran" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Quran</a>
+          <a href="#masail" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Masail</a>
+          <a href="../ramadan-desktop/RamadanDesktop.html" class="px-md py-sm rounded-md bg-primary-container text-primary font-label text-label-lg">Tools</a>
+          <a href="#ai" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">AI Assistant</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" class="px-md py-sm rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm">EN / اردو</button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md border border-outline bg-surface text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+      <!-- Ramadan Hero Banner -->
+      <section class="relative overflow-hidden rounded-lg bg-sanctuary-dark text-on-sanctuary-dark p-xl shadow-sm islamic-geo-pattern flex items-center justify-between gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-lg text-gold-accent">Ramadan 1448 AH • Karachi, Pakistan (Hanafi)</span>
+          <h1 class="font-display text-display-lg text-on-sanctuary-dark tabular-nums">03:18:45 <span class="text-headline-md text-on-sanctuary-dark/80 font-normal">until Iftar</span></h1>
+          <p class="font-body text-body-lg text-on-sanctuary-dark/80">Dates subject to local moon sighting.</p>
+        </div>
+        <div class="flex items-center gap-xl">
+          <div class="text-center">
+            <p class="font-label text-label-sm text-on-sanctuary-dark/70">Today&#39;s Sehri</p>
+            <p class="font-headline text-headline-lg text-gold-accent tabular-nums">05:14 AM</p>
+          </div>
+          <div class="text-center">
+            <p class="font-label text-label-sm text-on-sanctuary-dark/70">Today&#39;s Iftar</p>
+            <p class="font-headline text-headline-lg text-gold-accent tabular-nums">06:38 PM</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-xs px-lg py-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+            <span>Download 30-Day Timetable</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-12 gap-lg items-start">
+        <!-- 30-Day Timetable -->
+        <div class="col-span-12 lg:col-span-8 bg-surface rounded-lg border border-outline shadow-sm overflow-x-auto">
+          <header class="p-lg border-b border-outline flex flex-wrap items-center justify-between gap-sm">
+            <h2 class="font-title text-title-lg text-on-surface">30-Day Ramadan Timetable</h2>
+            <span class="font-label text-label-sm text-muted">Karachi • University of Islamic Sciences</span>
+          </header>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-primary-container text-on-primary-container border-b border-outline">
+              <tr>
+                <th scope="col" class="px-md py-sm font-label text-label-sm">Roza</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm">Approx. Date</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm">Sehri Ends</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm">Iftar (Maghrib)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr class="bg-primary-container/30">
+                <td class="px-md py-sm font-body text-body-md tabular-nums">01 Ramadan</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">19 Feb 2026</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">05:14 AM</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">06:38 PM</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">02 Ramadan</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">20 Feb 2026</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">05:13 AM</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">06:39 PM</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">03 Ramadan</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">21 Feb 2026</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">05:12 AM</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">06:39 PM</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">15 Ramadan</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">05 Mar 2026</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">05:01 AM</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">06:45 PM</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">30 Ramadan</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">20 Mar 2026</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">04:46 AM</td>
+                <td class="px-md py-sm font-body text-body-md tabular-nums">06:51 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Roza Duas Placeholder -->
+        <aside class="col-span-12 lg:col-span-4 bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Roza Duas</h2>
+            <span class="px-sm py-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">Sample Placeholder</span>
+          </div>
+          <div class="p-md rounded-md bg-surface-container flex flex-col gap-xs">
+            <p class="font-label text-label-sm text-primary">Sehri Intention Placeholder</p>
+            <p class="font-arabic text-arabic-md text-on-surface text-right" dir="rtl">[نموذج دعاء السحور — للعرض فقط]</p>
+            <p class="font-body text-body-md text-muted">[Sample Sehri Dua Placeholder — Verify wording with an authentic collection.]</p>
+          </div>
+          <div class="p-md rounded-md bg-surface-container flex flex-col gap-xs">
+            <p class="font-label text-label-sm text-primary">Iftar Dua Placeholder</p>
+            <p class="font-arabic text-arabic-md text-on-surface text-right" dir="rtl">[نموذج دعاء الإفطار — للعرض فقط]</p>
+            <p class="font-body text-body-md text-muted">[Sample Iftar Dua Placeholder — Verify wording with an authentic collection.]</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

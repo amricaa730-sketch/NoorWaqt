@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator - Mobile | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .islamic-geo-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='0.8' stroke-opacity='0.18'%3E%3Cpath d='M30 2L37 23L58 30L37 37L30 58L23 37L2 30L23 23Z'/%3E%3Crect x='14' y='14' width='32' height='32' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-[76px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md py-sm flex items-center justify-between gap-sm">
+      <a href="../home-mobile/HomeMobile.html" class="flex items-center gap-sm">
+        <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-xs">
+        <button id="lang-toggle" type="button" class="px-sm py-xs rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm hover:border-gold-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">EN / اردو</span>
+        </button>
+        <button id="open-settings" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md border border-outline bg-surface text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md flex flex-col gap-md">
+      <!-- Page Title & Result Summary -->
+      <section class="relative overflow-hidden rounded-lg bg-sanctuary-dark text-on-sanctuary-dark p-lg shadow-sm islamic-geo-pattern">
+        <div class="flex items-start justify-between gap-sm mb-md">
+          <div>
+            <p class="font-label text-label-sm text-gold-accent" data-design-text-token="label-sm">Annual Obligation • 2.5%</p>
+            <h1 class="font-headline text-headline-md text-on-sanctuary-dark" data-design-text-token="headline-md" data-i18n="page_title">Zakat Calculator</h1>
+          </div>
+          <span id="nisab-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary/40 border border-gold-accent/40 font-label text-label-sm text-gold-accent">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span>Above Nisab</span>
+          </span>
+        </div>
+
+        <div class="p-md rounded-md bg-sanctuary-dark/70 border border-gold-accent/30 flex flex-col gap-xs">
+          <p class="font-label text-label-sm text-on-sanctuary-dark/80" data-design-text-token="label-sm">Estimated Zakat Payable</p>
+          <p id="zakat-payable" class="font-display text-display-lg-mobile text-gold-accent tabular-nums" data-design-text-token="display-lg-mobile">PKR 34,500</p>
+          <div class="flex items-center justify-between text-body-md text-on-sanctuary-dark/80 pt-xs border-t border-gold-accent/20">
+            <span>Net Zakatable Wealth</span>
+            <span id="net-wealth" class="font-semibold tabular-nums">PKR 1,380,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Currency & Nisab Standard -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Currency &amp; Nisab Threshold</h2>
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Currency</span>
+            <select id="currency-select" class="w-full rounded-md border border-outline-strong bg-surface px-sm py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="PKR" selected>PKR (Rs)</option>
+              <option value="USD">USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="SAR">SAR (﷼)</option>
+              <option value="AED">AED</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nisab Standard</span>
+            <select id="nisab-standard" class="w-full rounded-md border border-outline-strong bg-surface px-sm py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="185000" selected>Silver (612.36g)</option>
+              <option value="1950000">Gold (87.48g)</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Local Nisab Value (Editable)</span>
+          <input id="nisab-input" type="number" min="0" value="185000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="font-label text-label-sm text-muted">Enter today&#39;s local silver or gold nisab value in your currency.</span>
+        </label>
+      </section>
+
+      <!-- Validation Error Banner (hidden by default, toggleable) -->
+      <div id="validation-error" hidden class="rounded-lg border border-error bg-error-container text-on-error-container p-md flex items-start gap-sm" role="alert">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+        <div class="flex-1">
+          <p class="font-label text-label-lg">Invalid amount entered</p>
+          <p class="font-body text-body-md">Asset and debt values must be zero or positive numbers.</p>
+        </div>
+      </div>
+
+      <!-- Assets & Debts Form -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Eligible Assets &amp; Debts</h2>
+          <button id="demo-error-btn" type="button" class="font-label text-label-sm text-primary underline">Test validation</button>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Cash &amp; Bank Balances</span>
+            <input id="asset-cash" type="number" min="0" value="450000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Gold Value</span>
+            <input id="asset-gold" type="number" min="0" value="620000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Silver Value</span>
+            <input id="asset-silver" type="number" min="0" value="60000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Business Inventory &amp; Shares</span>
+            <input id="asset-business" type="number" min="0" value="350000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs pt-sm border-t border-outline">
+            <span class="font-label text-label-lg text-error" data-design-text-token="label-lg">Deductible Short-Term Debts</span>
+            <input id="debt-total" type="number" min="0" value="100000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm pt-sm">
+          <button id="reset-btn" type="button" class="px-md py-sm rounded-md border border-gold-accent bg-surface text-gold-text font-label text-label-lg hover:bg-gold-container/40 transition-colors duration-state-change">Reset</button>
+          <button id="calc-btn" type="button" class="px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">Calculate</button>
+        </div>
+      </section>
+
+      <!-- Breakdown Card -->
+      <section class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Calculation Breakdown</h2>
+        <div class="flex items-center justify-between text-body-md py-xs border-b border-outline">
+          <span class="text-muted">Total Eligible Assets</span>
+          <span id="total-assets" class="font-semibold tabular-nums">PKR 1,480,000</span>
+        </div>
+        <div class="flex items-center justify-between text-body-md py-xs border-b border-outline">
+          <span class="text-muted">Less Deductible Debts</span>
+          <span id="less-debts" class="font-semibold text-error tabular-nums">- PKR 100,000</span>
+        </div>
+        <div class="flex items-center justify-between text-body-md py-xs">
+          <span class="font-semibold text-on-surface">Zakat Rate (2.5% / 1/40th)</span>
+          <span id="zakat-breakdown" class="font-title text-title-md text-primary tabular-nums">PKR 34,500</span>
+        </div>
+      </section>
+
+      <!-- Scholar Notice -->
+      <aside class="rounded-lg border border-gold-accent bg-gold-container/50 p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-gold-text text-[20px] shrink-0" aria-hidden="true">info</span>
+        <p class="font-body text-body-md text-on-gold-container">Sample calculation for guidance. Confirm rulings on worn jewelry, long-term debts, or business assets with a qualified scholar.</p>
+      </aside>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-sm py-xs grid grid-cols-5 gap-xs">
+      <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../prayer-times-mobile/PrayerTimesMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Prayer</span>
+      </a>
+      <a href="../quran-index-mobile/QuranIndexMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_stories</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+      </a>
+      <a href="../ai-assistant-mobile/AIAssistantMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+      </a>
+      <button id="open-more" type="button" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary bg-primary-container/60">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">apps</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="settings-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Preferences</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Saved locally on this device. No account required.</p>
+      </div>
+      <button id="close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md text-muted hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+        <input type="text" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiqh / Madhhab</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>Hanafi</option>
+          <option>Shafi&#39;i</option>
+          <option>Maliki</option>
+          <option>Hanbali</option>
+          <option>Jafari</option>
+          <option>Ahl-e-Hadith</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calculation Method</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>University of Islamic Sciences, Karachi</option>
+          <option>Muslim World League (MWL)</option>
+          <option>ISNA (North America)</option>
+          <option>Umm Al-Qura, Makkah</option>
+          <option>Egyptian General Authority</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-between py-xs">
+        <div>
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prayer Notifications</p>
+          <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Gentle Adhan alerts before each prayer</p>
+        </div>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+        <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- More Tools Sheet -->
+  <dialog id="more-dialog" aria-labelledby="more-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-center justify-between p-lg border-b border-outline">
+      <h2 id="more-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">More NoorWaqt Tools</h2>
+      <button id="close-more" type="button" aria-label="Close menu" class="w-[40px] h-[40px] rounded-md text-muted flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg grid grid-cols-2 gap-sm">
+      <a href="../ramadan-mobile/RamadanMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Ramadan</a>
+      <a href="../qibla-mobile/QiblaMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Qibla Compass</a>
+      <a href="../islamic-calendar-mobile/IslamicCalendarMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Islamic Calendar</a>
+      <a href="../hadith-search-mobile/HadithSearchMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hadith Search</a>
+      <a href="../duas-mobile/DuasMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Daily Duas</a>
+      <a href="../masail-mobile/MasailMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Masail</a>
+      <a href="../zakat-calculator-mobile/ZakatCalculatorMobile.html" class="p-md rounded-md border border-primary bg-primary-container/50 text-body-md font-semibold text-primary">Zakat Calculator</a>
+      <a href="../inheritance-calculator-mobile/InheritanceCalculatorMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Inheritance</a>
+      <a href="../hajj-umrah-guide-mobile/HajjUmrahGuideMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hajj &amp; Umrah</a>
+      <a href="../my-tracker-mobile/MyTrackerMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">My Tracker</a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var settingsDialog = document.getElementById('settings-dialog');
+      var moreDialog = document.getElementById('more-dialog');
+      document.getElementById('open-settings').addEventListener('click', function () { settingsDialog.showModal(); });
+      document.getElementById('close-settings').addEventListener('click', function () { settingsDialog.close(); });
+      document.getElementById('open-more').addEventListener('click', function () { moreDialog.showModal(); });
+      document.getElementById('close-more').addEventListener('click', function () { moreDialog.close(); });
+
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+        var titleEl = document.querySelector('[data-i18n="page_title"]');
+        if (titleEl) titleEl.textContent = isUrdu ? 'زکوٰۃ کیلکولیٹر' : 'Zakat Calculator';
+      });
+
+      function recalculate() {
+        var cur = document.getElementById('currency-select').value;
+        var nisab = parseFloat(document.getElementById('nisab-input').value);
+        var cash = parseFloat(document.getElementById('asset-cash').value);
+        var gold = parseFloat(document.getElementById('asset-gold').value);
+        var silver = parseFloat(document.getElementById('asset-silver').value);
+        var biz = parseFloat(document.getElementById('asset-business').value);
+        var debt = parseFloat(document.getElementById('debt-total').value);
+        var errBox = document.getElementById('validation-error');
+        var vals = [nisab, cash, gold, silver, biz, debt];
+        if (vals.some(function (v) { return isNaN(v) || v < 0; })) {
+          errBox.hidden = false;
+          return;
+        }
+        errBox.hidden = true;
+        var totalAssets = cash + gold + silver + biz;
+        var net = Math.max(0, totalAssets - debt);
+        var eligible = net >= nisab && nisab > 0;
+        var zakat = eligible ? Math.round(net * 0.025) : 0;
+        document.getElementById('total-assets').textContent = cur + ' ' + totalAssets.toLocaleString();
+        document.getElementById('less-debts').textContent = '- ' + cur + ' ' + debt.toLocaleString();
+        document.getElementById('net-wealth').textContent = cur + ' ' + net.toLocaleString();
+        document.getElementById('zakat-payable').textContent = cur + ' ' + zakat.toLocaleString();
+        document.getElementById('zakat-breakdown').textContent = cur + ' ' + zakat.toLocaleString();
+        document.getElementById('nisab-badge').innerHTML = eligible
+          ? '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span><span>Above Nisab</span>'
+          : '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span><span>Below Nisab</span>';
+      }
+
+      document.getElementById('nisab-standard').addEventListener('change', function (e) {
+        document.getElementById('nisab-input').value = e.target.value;
+        recalculate();
+      });
+      document.getElementById('calc-btn').addEventListener('click', recalculate);
+      document.getElementById('currency-select').addEventListener('change', recalculate);
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        ['asset-cash', 'asset-gold', 'asset-silver', 'asset-business', 'debt-total'].forEach(function (id) {
+          document.getElementById(id).value = '0';
+        });
+        recalculate();
+      });
+      document.getElementById('demo-error-btn').addEventListener('click', function () {
+        document.getElementById('asset-cash').value = '-500';
+        recalculate();
+      });
+    })();
+  </script>
+
+
+</body></html>

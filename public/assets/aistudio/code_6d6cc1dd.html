@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant - Desktop | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-[72px] py-sm flex flex-wrap items-center justify-between gap-md">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-xs">
+          <a href="../home-desktop/HomeDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../prayer-times-desktop/PrayerTimesDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Prayer</a>
+          <a href="../quran-index-desktop/QuranIndexDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Quran</a>
+          <a href="../masail-desktop/MasailDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Masail</a>
+          <a href="../ramadan-desktop/RamadanDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Tools</a>
+          <a href="../ai-assistant-desktop/AIAssistantDesktop.html" class="px-md py-sm rounded-md bg-primary-container text-primary font-label text-label-lg" data-design-text-token="label-lg">AI Assistant</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="lang-toggle" type="button" class="px-md py-sm rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EN / اردو</span>
+          </button>
+          <button id="open-settings" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md border border-outline bg-surface text-on-surface font-label text-label-lg hover:border-gold-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-lg">
+      <!-- Page Header -->
+      <section class="flex flex-wrap items-end justify-between gap-md">
+        <div>
+          <p class="font-label text-label-lg text-gold-text" data-design-text-token="label-lg">Cited Islamic Knowledge Helper • Hanafi Context</p>
+          <h1 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg" data-i18n="page_title">AI Assistant</h1>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button id="btn-loading-state" type="button" class="px-md py-xs rounded-md border border-outline bg-surface text-muted font-label text-label-sm hover:border-gold-accent">Preview Loading State</button>
+          <button id="btn-error-state" type="button" class="px-md py-xs rounded-md border border-outline bg-surface text-error font-label text-label-sm hover:border-error">Preview Error State</button>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-12 gap-lg items-start">
+        <!-- Left Sidebar: Suggested Questions & Scholar Notice -->
+        <aside class="col-span-12 lg:col-span-4 flex flex-col gap-md">
+          <div class="rounded-lg border-2 border-gold-accent bg-gold-container/50 p-lg flex items-start gap-sm" role="note">
+            <span class="material-symbols-outlined text-gold-text text-[22px] shrink-0" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-on-gold-container">Ask a Scholar Notice</h2>
+              <p class="font-body text-body-md text-on-gold-container">This assistant provides general educational summaries with sample reference links. It does not issue personal fatwas—always consult a qualified scholar for personal rulings.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Suggested Questions</h2>
+            <button type="button" class="suggest-chip text-left p-sm rounded-md border border-outline bg-background hover:border-primary hover:text-primary font-body text-body-md transition-colors">How is Zakat nisab calculated?</button>
+            <button type="button" class="suggest-chip text-left p-sm rounded-md border border-outline bg-background hover:border-primary hover:text-primary font-body text-body-md transition-colors">Difference between Fard and Wajib?</button>
+            <button type="button" class="suggest-chip text-left p-sm rounded-md border border-outline bg-background hover:border-primary hover:text-primary font-body text-body-md transition-colors">Travel prayer (Qasr) rules</button>
+            <button type="button" class="suggest-chip text-left p-sm rounded-md border border-outline bg-background hover:border-primary hover:text-primary font-body text-body-md transition-colors">Etiquette of reading Quran</button>
+          </div>
+        </aside>
+
+        <!-- Right: Chat Panel -->
+        <section class="col-span-12 lg:col-span-8 bg-surface rounded-lg border border-outline shadow-sm flex flex-col min-h-[540px]">
+          <div class="flex-1 p-lg flex flex-col gap-md">
+            <!-- User Message -->
+            <div class="self-end max-w-[75%] rounded-lg bg-primary text-on-primary p-md shadow-sm">
+              <p class="font-body text-body-md">What is the general rule for combining prayers while travelling?</p>
+            </div>
+
+            <!-- AI Message -->
+            <article class="self-start max-w-[85%] rounded-lg bg-background border border-outline p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm text-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                  <span>NoorWaqt Assistant • Hanafi Context</span>
+                </span>
+                <span class="font-label text-label-sm text-muted">Sample Placeholder</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface">[Sample Educational Summary — Schools of fiqh differ on combining prayers (Jam&#39; bayn al-Salatayn) during travel. Confirm your specific travel distance, stay duration, and madhhab with a qualified scholar.]</p>
+              <div class="pt-sm border-t border-outline flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-sm text-muted mr-xs">Cited Sources:</span>
+                <a href="../masail-desktop/MasailDesktop.html" class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-primary-container text-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">menu_book</span>
+                  <span>[Sample Fiqh Ref #104]</span>
+                </a>
+                <a href="../hadith-search-desktop/HadithSearchDesktop.html" class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface text-on-surface font-label text-label-sm border border-outline">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">library_books</span>
+                  <span>[Sample Hadith Ref]</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Loading State -->
+            <div id="loading-bubble" hidden class="self-start rounded-lg bg-background border border-outline p-md flex items-center gap-sm">
+              <span class="material-symbols-outlined text-primary text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+              <span class="font-body text-body-md text-muted">Searching verified references...</span>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-bubble" hidden class="rounded-lg border border-error bg-error-container text-on-error-container p-md flex items-center justify-between gap-md" role="alert">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">cloud_off</span>
+                <p class="font-body text-body-md"><strong class="font-semibold">Assistant unavailable:</strong> Could not reach the reference service. Please retry.</p>
+              </div>
+              <button id="retry-btn" type="button" class="px-md py-xs rounded-md bg-error text-on-error font-label text-label-sm shrink-0">Retry</button>
+            </div>
+          </div>
+
+          <form id="chat-form" class="p-md border-t border-outline flex items-center gap-sm">
+            <label class="sr-only" for="chat-input">Ask an Islamic question</label>
+            <input id="chat-input" type="text" placeholder="Ask about prayer, zakat, or Quran..." class="flex-1 min-w-0 rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="submit" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>Send</span>
+            </button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-full max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="settings-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt Settings</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Preferences are stored locally on your device.</p>
+      </div>
+      <button id="close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md text-muted hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+        <input type="text" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiqh / Madhhab</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>Hanafi</option>
+          <option>Shafi&#39;i</option>
+          <option>Maliki</option>
+          <option>Hanbali</option>
+          <option>Jafari</option>
+          <option>Ahl-e-Hadith</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calculation Method</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>University of Islamic Sciences, Karachi</option>
+          <option>Muslim World League (MWL)</option>
+          <option>ISNA (North America)</option>
+          <option>Umm Al-Qura, Makkah</option>
+          <option>Egyptian General Authority</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-between py-xs">
+        <div>
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prayer Notifications</p>
+          <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Adhan reminders for daily prayers</p>
+        </div>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+        <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      var settingsDialog = document.getElementById('settings-dialog');
+      document.getElementById('open-settings').addEventListener('click', function () { settingsDialog.showModal(); });
+      document.getElementById('close-settings').addEventListener('click', function () { settingsDialog.close(); });
+
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+        var titleEl = document.querySelector('[data-i18n="page_title"]');
+        if (titleEl) titleEl.textContent = isUrdu ? 'اے آئی اسسٹنٹ' : 'AI Assistant';
+      });
+
+      var loadingEl = document.getElementById('loading-bubble');
+      var errorEl = document.getElementById('error-bubble');
+      document.getElementById('btn-loading-state').addEventListener('click', function () {
+        loadingEl.hidden = !loadingEl.hidden;
+        errorEl.hidden = true;
+      });
+      document.getElementById('btn-error-state').addEventListener('click', function () {
+        errorEl.hidden = !errorEl.hidden;
+        loadingEl.hidden = true;
+      });
+      document.getElementById('retry-btn').addEventListener('click', function () {
+        errorEl.hidden = true;
+      });
+      document.querySelectorAll('.suggest-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.getElementById('chat-input').value = chip.textContent;
+        });
+      });
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = document.getElementById('chat-input').value.trim();
+        if (!val) return;
+        loadingEl.hidden = false;
+        document.getElementById('chat-input').value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

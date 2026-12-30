@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby Mosques - Mobile | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-[76px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md py-sm flex items-center justify-between gap-sm">
+      <a href="../home-mobile/HomeMobile.html" class="flex items-center gap-sm">
+        <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-xs">
+        <button id="lang-toggle" type="button" class="px-sm py-xs rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm hover:border-gold-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">EN / اردو</span>
+        </button>
+        <button id="open-settings" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md border border-outline bg-surface text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md flex flex-col gap-md">
+      <!-- Title -->
+      <section class="flex items-center justify-between gap-sm">
+        <div>
+          <p class="font-label text-label-sm text-gold-text" data-design-text-token="label-sm">Karachi • Within 5 km</p>
+          <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md" data-i18n="page_title">Nearby Mosques</h1>
+        </div>
+        <button id="toggle-empty" type="button" class="px-sm py-xs rounded-md border border-outline bg-surface text-muted font-label text-label-sm hover:border-gold-accent">Empty state</button>
+      </section>
+
+      <!-- Search & Filter -->
+      <section class="flex flex-col gap-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-muted text-[20px] absolute left-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="mosque-search" type="search" placeholder="Search area or masjid name..." class="w-full rounded-md border border-outline-strong bg-surface pl-[44px] pr-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" class="filter-chip px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+          <button type="button" class="filter-chip px-sm py-xs rounded-full border border-outline bg-surface text-on-surface font-label text-label-sm">Jumu&#39;ah</button>
+          <button type="button" class="filter-chip px-sm py-xs rounded-full border border-outline bg-surface text-on-surface font-label text-label-sm">Ladies Section</button>
+          <button type="button" class="filter-chip px-sm py-xs rounded-full border border-outline bg-surface text-on-surface font-label text-label-sm">Parking</button>
+        </div>
+      </section>
+
+      <!-- Map Preview -->
+      <section class="rounded-lg border border-outline bg-surface overflow-hidden shadow-sm">
+        <div class="relative h-[180px] bg-primary-container/50">
+          <svg viewBox="0 0 360 180" class="w-full h-full" aria-label="Area map showing nearby mosques">
+            <rect width="360" height="180" fill="#E9F3EE"></rect>
+            <path d="M0 50 H360 M0 120 H360 M90 0 V180 M240 0 V180" stroke="#DCE5DF" stroke-width="6"></path>
+            <path d="M20 150 Q160 90 340 30" stroke="#C9A24B" stroke-width="2" stroke-dasharray="4 4" fill="none"></path>
+            <!-- Current location -->
+            <circle cx="180" cy="95" r="7" fill="#0F5C4D" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <!-- Mosque Pins -->
+            <g transform="translate(110,48)">
+              <circle cx="0" cy="0" r="12" fill="#0B1F1A"></circle>
+              <path d="M0 -5 L4 3 H-4 Z" fill="#C9A24B"></path>
+            </g>
+            <g transform="translate(255,65)">
+              <circle cx="0" cy="0" r="12" fill="#0B1F1A"></circle>
+              <path d="M0 -5 L4 3 H-4 Z" fill="#C9A24B"></path>
+            </g>
+            <g transform="translate(210,138)">
+              <circle cx="0" cy="0" r="12" fill="#0B1F1A"></circle>
+              <path d="M0 -5 L4 3 H-4 Z" fill="#C9A24B"></path>
+            </g>
+          </svg>
+          <span class="absolute bottom-sm left-sm px-sm py-xs rounded-md bg-surface/95 border border-outline font-label text-label-sm text-on-surface">3 mosques found nearby</span>
+        </div>
+      </section>
+
+      <!-- No Results State (hidden by default) -->
+      <section id="empty-state" hidden class="rounded-lg border border-outline bg-surface p-lg text-center flex flex-col items-center gap-sm">
+        <span class="material-symbols-outlined text-muted text-[36px]" aria-hidden="true">location_off</span>
+        <h2 class="font-title text-title-md text-on-surface">No mosques found nearby</h2>
+        <p class="font-body text-body-md text-muted">Try expanding your search radius or entering another city or neighborhood.</p>
+        <button id="reset-search" type="button" class="px-md py-xs rounded-md border border-gold-accent text-gold-text font-label text-label-sm">Show All Mosques</button>
+      </section>
+
+      <!-- Mosque List -->
+      <section id="mosque-list" class="flex flex-col gap-sm">
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Masjid-e-Tooba</h2>
+              <p class="font-body text-body-md text-muted">Phase 2, DHA • 0.8 km away</p>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm shrink-0">Jumu&#39;ah 1:30 PM</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline">
+            <span class="font-label text-label-sm text-muted">Ladies section • Parking</span>
+            <a href="#directions" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+              <span>Directions</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Masjid Al-Noor</h2>
+              <p class="font-body text-body-md text-muted">Block 4, Clifton • 1.4 km away</p>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm shrink-0">Jumu&#39;ah 1:45 PM</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline">
+            <span class="font-label text-label-sm text-muted">Wudu area • Wheelchair access</span>
+            <a href="#directions" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+              <span>Directions</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Jamia Masjid Baitul Mukarram</h2>
+              <p class="font-body text-body-md text-muted">Gulshan-e-Iqbal • 3.2 km away</p>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm shrink-0">Jumu&#39;ah 1:15 PM</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline">
+            <span class="font-label text-label-sm text-muted">Large prayer hall • Library</span>
+            <a href="#directions" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+              <span>Directions</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-sm py-xs grid grid-cols-5 gap-xs">
+      <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../prayer-times-mobile/PrayerTimesMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Prayer</span>
+      </a>
+      <a href="../quran-index-mobile/QuranIndexMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_stories</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+      </a>
+      <a href="../ai-assistant-mobile/AIAssistantMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+      </a>
+      <button id="open-more" type="button" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary bg-primary-container/60">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">apps</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="settings-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Preferences</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Saved locally on this device. No account required.</p>
+      </div>
+      <button id="close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md text-muted hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+        <input type="text" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiqh / Madhhab</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>Hanafi</option>
+          <option>Shafi&#39;i</option>
+          <option>Maliki</option>
+          <option>Hanbali</option>
+          <option>Jafari</option>
+          <option>Ahl-e-Hadith</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calculation Method</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>University of Islamic Sciences, Karachi</option>
+          <option>Muslim World League (MWL)</option>
+          <option>ISNA (North America)</option>
+          <option>Umm Al-Qura, Makkah</option>
+          <option>Egyptian General Authority</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-between py-xs">
+        <div>
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prayer Notifications</p>
+          <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Gentle Adhan alerts before each prayer</p>
+        </div>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+        <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- More Tools Sheet -->
+  <dialog id="more-dialog" aria-labelledby="more-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-center justify-between p-lg border-b border-outline">
+      <h2 id="more-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">More NoorWaqt Tools</h2>
+      <button id="close-more" type="button" aria-label="Close menu" class="w-[40px] h-[40px] rounded-md text-muted flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg grid grid-cols-2 gap-sm">
+      <a href="../ramadan-mobile/RamadanMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Ramadan</a>
+      <a href="../qibla-mobile/QiblaMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Qibla Compass</a>
+      <a href="../islamic-calendar-mobile/IslamicCalendarMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Islamic Calendar</a>
+      <a href="../zakat-calculator-mobile/ZakatCalculatorMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Zakat Calculator</a>
+      <a href="../inheritance-calculator-mobile/InheritanceCalculatorMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Inheritance</a>
+      <a href="../hajj-umrah-guide-mobile/HajjUmrahGuideMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hajj &amp; Umrah</a>
+      <a href="../my-tracker-mobile/MyTrackerMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">My Tracker</a>
+      <a href="../nearby-mosques-mobile/NearbyMosquesMobile.html" class="p-md rounded-md border border-primary bg-primary-container/50 text-body-md font-semibold text-primary">Nearby Mosques</a>
+      <a href="../kids-learning-mobile/KidsLearningMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Kids Learning</a>
+      <a href="../admin-login-mobile/AdminLoginMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-muted hover:border-gold-accent">Admin Portal</a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var settingsDialog = document.getElementById('settings-dialog');
+      var moreDialog = document.getElementById('more-dialog');
+      document.getElementById('open-settings').addEventListener('click', function () { settingsDialog.showModal(); });
+      document.getElementById('close-settings').addEventListener('click', function () { settingsDialog.close(); });
+      document.getElementById('open-more').addEventListener('click', function () { moreDialog.showModal(); });
+      document.getElementById('close-more').addEventListener('click', function () { moreDialog.close(); });
+
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+        var titleEl = document.querySelector('[data-i18n="page_title"]');
+        if (titleEl) titleEl.textContent = isUrdu ? 'قریبی مساجد' : 'Nearby Mosques';
+      });
+
+      var emptyEl = document.getElementById('empty-state');
+      var listEl = document.getElementById('mosque-list');
+      document.getElementById('toggle-empty').addEventListener('click', function () {
+        var showEmpty = emptyEl.hidden;
+        emptyEl.hidden = !showEmpty;
+        listEl.hidden = showEmpty;
+      });
+      document.getElementById('reset-search').addEventListener('click', function () {
+        emptyEl.hidden = true;
+        listEl.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

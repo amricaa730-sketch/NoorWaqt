@@ -1,0 +1,6 @@
+{
+  "name": "NoorWaqt",
+  "description": "A calm, bilingual (English & Urdu) Islamic companion web app featuring daily prayer times, Qibla compass, Hijri calendar, Ramadan timetable, Quran reader, hadith search, duas, masail, zakat calculator, hajj & umrah guide, worship tracker, nearby mosques, kids learning, AI assistant, and scholar review portal.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

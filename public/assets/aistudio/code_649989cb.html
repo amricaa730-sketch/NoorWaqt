@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inheritance Calculator - Mobile | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-[76px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md py-sm flex items-center justify-between gap-sm">
+      <a href="../home-mobile/HomeMobile.html" class="flex items-center gap-sm">
+        <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NoorWaqt</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-xs">
+        <button id="lang-toggle" type="button" class="px-sm py-xs rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm hover:border-gold-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">EN / اردو</span>
+        </button>
+        <button id="open-settings" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md border border-outline bg-surface text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md flex flex-col gap-md">
+      <!-- Title -->
+      <section class="flex flex-col gap-xs">
+        <p class="font-label text-label-sm text-gold-text" data-design-text-token="label-sm">Ilm al-Faraid • Estate Estimator</p>
+        <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md" data-i18n="page_title">Inheritance Calculator</h1>
+      </section>
+
+      <!-- Strong Scholar Warning -->
+      <aside class="rounded-lg border-2 border-gold-accent bg-gold-container/60 p-md flex items-start gap-sm" role="note">
+        <span class="material-symbols-outlined text-gold-text text-[22px] shrink-0" aria-hidden="true">gavel</span>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-title text-title-md text-on-gold-container">Confirm with a Qualified Scholar</h2>
+          <p class="font-body text-body-md text-on-gold-container">Islamic inheritance (Miras) depends on exact family trees, debts, and wills (Wasiyyah). Always verify final distribution with a qualified Mufti or Islamic scholar.</p>
+        </div>
+      </aside>
+
+      <!-- Fiqh & Estate Value -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fiqh &amp; Net Estate</h2>
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Fiqh / Madhhab</span>
+            <select id="fiqh-select" class="w-full rounded-md border border-outline-strong bg-surface px-sm py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option selected>Hanafi</option>
+              <option>Shafi&#39;i</option>
+              <option>Maliki</option>
+              <option>Hanbali</option>
+              <option>Jafari</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Currency</span>
+            <select id="currency-select" class="w-full rounded-md border border-outline-strong bg-surface px-sm py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="PKR" selected>PKR</option>
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+              <option value="SAR">SAR</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Net Estate Value (After Funeral &amp; Debts)</span>
+          <input id="estate-input" type="number" min="0" value="4800000" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </section>
+
+      <!-- Heirs Form -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline p-md shadow-sm flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Surviving Heirs</h2>
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs col-span-2">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Spouse</span>
+            <select id="heir-spouse" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="wife" selected>Wife (1/8 with children)</option>
+              <option value="husband">Husband (1/4 with children)</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Sons</span>
+            <input id="heir-sons" type="number" min="0" value="2" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Daughters</span>
+            <input id="heir-daughters" type="number" min="0" value="1" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex items-center gap-xs py-xs">
+            <input id="heir-father" type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">Father alive</span>
+          </label>
+          <label class="flex items-center gap-xs py-xs">
+            <input id="heir-mother" type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">Mother alive</span>
+          </label>
+        </div>
+        <button id="estimate-btn" type="button" class="w-full px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">Estimate Shares</button>
+      </section>
+
+      <!-- Empty / Error State (hidden by default) -->
+      <div id="empty-state" hidden class="rounded-lg border border-outline bg-surface p-lg text-center flex flex-col items-center gap-sm">
+        <span class="material-symbols-outlined text-muted text-[32px]" aria-hidden="true">family_restroom</span>
+        <p class="font-title text-title-md text-on-surface">No eligible heirs or estate entered</p>
+        <p class="font-body text-body-md text-muted">Enter a positive estate value and select at least one surviving heir to view an estimate.</p>
+      </div>
+
+      <!-- Shares Table -->
+      <section id="shares-section" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden">
+        <header class="p-md border-b border-outline flex items-center justify-between gap-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Estimated Share Distribution</h2>
+            <p class="font-label text-label-sm text-muted">Illustrative sample • Hanafi Fiqh</p>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-primary-container text-primary font-label text-label-sm">100% Allocated</span>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container border-b border-outline">
+                <th class="px-md py-sm font-label text-label-sm text-muted">Heir</th>
+                <th class="px-md py-sm font-label text-label-sm text-muted">Share</th>
+                <th class="px-md py-sm font-label text-label-sm text-muted text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="shares-body" class="divide-y divide-outline text-body-md">
+              <tr>
+                <td class="px-md py-sm font-semibold text-on-surface">Wife</td>
+                <td class="px-md py-sm text-muted tabular-nums">1/8 (12.5%)</td>
+                <td class="px-md py-sm text-right font-semibold text-primary tabular-nums">PKR 600,000</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-semibold text-on-surface">Father</td>
+                <td class="px-md py-sm text-muted tabular-nums">1/6 (16.7%)</td>
+                <td class="px-md py-sm text-right font-semibold text-primary tabular-nums">PKR 800,000</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-semibold text-on-surface">Mother</td>
+                <td class="px-md py-sm text-muted tabular-nums">1/6 (16.7%)</td>
+                <td class="px-md py-sm text-right font-semibold text-primary tabular-nums">PKR 800,000</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-semibold text-on-surface">2 Sons (Asabah)</td>
+                <td class="px-md py-sm text-muted tabular-nums">4/5 of rem. (43.3%)</td>
+                <td class="px-md py-sm text-right font-semibold text-primary tabular-nums">PKR 2,080,000</td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-semibold text-on-surface">1 Daughter (Asabah)</td>
+                <td class="px-md py-sm text-muted tabular-nums">1/5 of rem. (10.8%)</td>
+                <td class="px-md py-sm text-right font-semibold text-primary tabular-nums">PKR 520,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-sm py-xs grid grid-cols-5 gap-xs">
+      <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../prayer-times-mobile/PrayerTimesMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Prayer</span>
+      </a>
+      <a href="../quran-index-mobile/QuranIndexMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_stories</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Quran</span>
+      </a>
+      <a href="../ai-assistant-mobile/AIAssistantMobile.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-muted hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+      </a>
+      <button id="open-more" type="button" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary bg-primary-container/60">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">apps</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="settings-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Preferences</h2>
+        <p class="font-body text-body-md text-muted" data-design-text-token="body-md">Saved locally on this device. No account required.</p>
+      </div>
+      <button id="close-settings" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md text-muted hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+        <input type="text" value="Karachi, Pakistan" class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiqh / Madhhab</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>Hanafi</option>
+          <option>Shafi&#39;i</option>
+          <option>Maliki</option>
+          <option>Hanbali</option>
+          <option>Jafari</option>
+          <option>Ahl-e-Hadith</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calculation Method</span>
+        <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option selected>University of Islamic Sciences, Karachi</option>
+          <option>Muslim World League (MWL)</option>
+          <option>ISNA (North America)</option>
+          <option>Umm Al-Qura, Makkah</option>
+          <option>Egyptian General Authority</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-between py-xs">
+        <div>
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prayer Notifications</p>
+          <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Gentle Adhan alerts before each prayer</p>
+        </div>
+        <input type="checkbox" checked class="h-5 w-5 rounded border-outline-strong text-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+        <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- More Tools Sheet -->
+  <dialog id="more-dialog" aria-labelledby="more-title" class="rounded-xl bg-surface text-on-surface border border-outline shadow-xl p-0 w-[92%] max-w-md backdrop:bg-sanctuary-dark/50">
+    <header class="flex items-center justify-between p-lg border-b border-outline">
+      <h2 id="more-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">More NoorWaqt Tools</h2>
+      <button id="close-more" type="button" aria-label="Close menu" class="w-[40px] h-[40px] rounded-md text-muted flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg grid grid-cols-2 gap-sm">
+      <a href="../ramadan-mobile/RamadanMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Ramadan</a>
+      <a href="../qibla-mobile/QiblaMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Qibla Compass</a>
+      <a href="../islamic-calendar-mobile/IslamicCalendarMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Islamic Calendar</a>
+      <a href="../hadith-search-mobile/HadithSearchMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hadith Search</a>
+      <a href="../duas-mobile/DuasMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Daily Duas</a>
+      <a href="../masail-mobile/MasailMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Masail</a>
+      <a href="../zakat-calculator-mobile/ZakatCalculatorMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Zakat Calculator</a>
+      <a href="../inheritance-calculator-mobile/InheritanceCalculatorMobile.html" class="p-md rounded-md border border-primary bg-primary-container/50 text-body-md font-semibold text-primary">Inheritance</a>
+      <a href="../hajj-umrah-guide-mobile/HajjUmrahGuideMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">Hajj &amp; Umrah</a>
+      <a href="../my-tracker-mobile/MyTrackerMobile.html" class="p-md rounded-md border border-outline text-body-md font-semibold text-on-surface hover:border-gold-accent">My Tracker</a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var settingsDialog = document.getElementById('settings-dialog');
+      var moreDialog = document.getElementById('more-dialog');
+      document.getElementById('open-settings').addEventListener('click', function () { settingsDialog.showModal(); });
+      document.getElementById('close-settings').addEventListener('click', function () { settingsDialog.close(); });
+      document.getElementById('open-more').addEventListener('click', function () { moreDialog.showModal(); });
+      document.getElementById('close-more').addEventListener('click', function () { moreDialog.close(); });
+
+      var isUrdu = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isUrdu = !isUrdu;
+        document.documentElement.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', isUrdu ? 'ur' : 'en');
+        var titleEl = document.querySelector('[data-i18n="page_title"]');
+        if (titleEl) titleEl.textContent = isUrdu ? 'وراثت کیلکولیٹر' : 'Inheritance Calculator';
+      });
+
+      document.getElementById('estimate-btn').addEventListener('click', function () {
+        var estate = parseFloat(document.getElementById('estate-input').value);
+        var cur = document.getElementById('currency-select').value;
+        var emptyEl = document.getElementById('empty-state');
+        var tableEl = document.getElementById('shares-section');
+        if (isNaN(estate) || estate <= 0) {
+          emptyEl.hidden = false;
+          tableEl.hidden = true;
+          return;
+        }
+        emptyEl.hidden = true;
+        tableEl.hidden = false;
+        var rows = [
+          { name: 'Wife', share: '1/8 (12.5%)', amt: Math.round(estate * 0.125) },
+          { name: 'Father', share: '1/6 (16.7%)', amt: Math.round(estate / 6) },
+          { name: 'Mother', share: '1/6 (16.7%)', amt: Math.round(estate / 6) },
+          { name: 'Sons (Asabah)', share: '4/5 of rem.', amt: Math.round(estate * 0.4333) },
+          { name: 'Daughter (Asabah)', share: '1/5 of rem.', amt: Math.round(estate * 0.1083) }
+        ];
+        document.getElementById('shares-body').innerHTML = rows.map(function (r) {
+          return '<tr><td class="px-md py-sm font-semibold text-on-surface">' + r.name + '</td><td class="px-md py-sm text-muted tabular-nums">' + r.share + '</td><td class="px-md py-sm text-right font-semibold text-primary tabular-nums">' + cur + ' ' + r.amt.toLocaleString() + '</td></tr>';
+        }).join('');
+      });
+    })();
+  </script>
+
+
+</body></html>

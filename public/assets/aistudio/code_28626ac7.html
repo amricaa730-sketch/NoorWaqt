@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masail - Desktop | NoorWaqt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3EE',
+        'on-primary-container': '#00382D',
+        'primary-hover': '#005143',
+        'sanctuary-dark': '#0B1F1A',
+        'on-sanctuary-dark': '#FAF7F0',
+        'gold-accent': '#C9A24B',
+        'on-gold-accent': '#1C2421',
+        'gold-container': '#FFEFD4',
+        'on-gold-container': '#402D00',
+        'gold-text': '#795902',
+        'background': '#FAF7F0',
+        'on-background': '#1C2421',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2421',
+        'surface-container': '#F3F0E6',
+        'on-surface-container': '#1C2421',
+        'muted': '#57605D',
+        'muted-soft': '#66736E',
+        'outline': '#DCE5DF',
+        'outline-strong': '#BFC9C4',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690003',
+        'success': '#0F5C4D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'arabic-lg': ['28px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-md': ['22px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['16px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-[72px] py-sm flex flex-wrap items-center justify-between gap-md">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-[40px] h-[40px] rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">NoorWaqt</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-xs">
+          <a href="../home-desktop/HomeDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Home</a>
+          <a href="../prayer-times-desktop/PrayerTimesDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Prayer</a>
+          <a href="../quran-index-desktop/QuranIndexDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Quran</a>
+          <a href="../masail-desktop/MasailDesktop.html" class="px-md py-sm rounded-md bg-primary-container text-primary font-label text-label-lg">Masail</a>
+          <a href="../ramadan-desktop/RamadanDesktop.html" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">Tools</a>
+          <a href="#ai" class="px-md py-sm rounded-md text-muted hover:text-primary hover:bg-surface-container font-label text-label-lg">AI Assistant</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" class="px-md py-sm rounded-md border border-outline bg-surface-container text-on-surface font-label text-label-sm">EN / اردو</button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md border border-outline bg-surface text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-lg">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Masail &amp; Rulings</h1>
+        <p class="font-body text-body-lg text-muted">Browse scholar-reviewed questions organized by fiqh and topic.</p>
+      </div>
+
+      <div class="grid grid-cols-12 gap-lg items-start">
+        <!-- Fiqh & Topic Selector -->
+        <aside class="col-span-12 lg:col-span-4 bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Fiqh / Madhhab</span>
+            <select class="w-full rounded-md border border-outline-strong bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option selected>Hanafi</option>
+              <option>Shafi&#39;i</option>
+              <option>Maliki</option>
+              <option>Hanbali</option>
+              <option>Jafari</option>
+              <option>Ahl-e-Hadith</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Topics</span>
+            <div class="flex flex-col gap-xs">
+              <button type="button" class="w-full text-left px-md py-sm rounded-md bg-primary-container text-primary font-label text-label-lg">Namaz (Prayer)</button>
+              <button type="button" class="w-full text-left px-md py-sm rounded-md hover:bg-surface-container text-on-surface font-label text-label-lg">Roza (Fasting)</button>
+              <button type="button" class="w-full text-left px-md py-sm rounded-md hover:bg-surface-container text-on-surface font-label text-label-lg">Zakat (Charity)</button>
+              <button type="button" class="w-full text-left px-md py-sm rounded-md hover:bg-surface-container text-on-surface font-label text-label-lg">Family &amp; Nikah</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Answer View -->
+        <section class="col-span-12 lg:col-span-8 bg-surface rounded-lg border border-outline p-xl shadow-sm flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-sm border-b border-outline pb-md">
+            <span class="px-md py-xs rounded-full bg-primary-container text-primary font-label text-label-sm inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+              <span>Scholar-Reviewed Badge</span>
+            </span>
+            <span class="font-label text-label-sm text-muted">Hanafi • Namaz</span>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Sample Question: Combining prayers while travelling?</h2>
+            <p class="font-body text-body-lg text-on-surface">[Sample Ruling Placeholder — Never rely on placeholder UI text for religious rulings. Consult a qualified mufti or scholar in your fiqh.]</p>
+          </div>
+
+          <div class="p-lg rounded-md bg-surface-container border border-outline flex flex-col gap-xs">
+            <p class="font-label text-label-sm text-muted">Cited Source</p>
+            <p class="font-body text-body-md text-on-surface">[Sample Source Reference — e.g. Classical Fiqh Manual / Verified Darul Ifta]</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
